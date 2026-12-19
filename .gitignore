@@ -1,0 +1,6 @@
+# Verilator build output
+obj_dir/
+
+# Waveform dumps
+*.vcd
+*.fst

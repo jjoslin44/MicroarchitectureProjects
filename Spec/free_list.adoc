@@ -1,0 +1,38 @@
+[.text-center]
+= Free List Spec 0.1
+
+=== Purpose
+
+Tracks unallocated physical registers and hands them out during registration
+
+=== Conventions
+
+* Negative edge reset
+
+=== Parameters
+
+* NUM_P_REGS
+** NUM_ARCH_REGS + ROB_SIZE (32 + 16)
+** Give room for ooo behavior
+* MAX_NUM_FREE_REGS
+** 16 = ROB_SIZE
+
+=== Registration
+
+On start (reset release), physical and arch registers match [0-31]. free_list starts with physical addresses 32 ... 47 on index 0 ... 15.
+
+Head points to next adress to allocate. Tail points to next location to insert freed address.
+
+Head and Tail pointers start at 0. On allocation head increments and will wraps MSB on both index is used as wrap bit. Wrap bit keeps track of full vs. free on H == T condition.
+
+[%header,cols="1,1"]
+|===
+|freeListPointer
+|
+
+|&#91;5]
+|wrap bit
+
+|&#91;4:0]
+|index value
+|===
