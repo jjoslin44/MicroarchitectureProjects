@@ -1,0 +1,4 @@
+// BLOCK        DEFAULT     NEEDS
+FREE_LIST       on
+RENAME_UNIT     off         FREE_LIST
+ROB             off
