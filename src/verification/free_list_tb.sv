@@ -24,11 +24,21 @@ module free_list_tb;
         #20 reset_n = 1'b1;
         #10;
         fl_if.allocReq = 1'b1;
-        #90;
+        #200;
         fl_if.allocReq = 1'b0;
-        #10;
+        #20;
         fl_if.freeReq = 1'b1;
         fl_if.freeTarget = 4'b0000;
+        #10;
+        fl_if.freeReq = 1'b0;
+        #10;
+        fl_if.freeTarget = 4'h0B;
+        fl_if.freeReq = 1'b1;
+        fl_if.allocReq = 1'b1;
+        #10;
+        fl_if.freeReq = 1'b0;
+        fl_if.allocReq = 1'b0;
+        #100;
 
         $finish;
     end
